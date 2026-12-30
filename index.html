@@ -26,7 +26,12 @@
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="identity/favicon.png" />
-    <link rel="apple-touch-icon" href="identity/icon.png" />
+    <link rel="apple-touch-icon" href="identity/app-180.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="دار سيرة" />
     <link rel="preload" href="fonts/IBMPlexSansArabic-SemiBold.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="fonts/IBMPlexSansArabic-Light-arabic.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="plates/window.webp" as="image" />
@@ -34,7 +39,7 @@
     <link rel="stylesheet" href="css/site.css" />
     <script type="module" src="js/app.js"></script>
   </head>
-  <body>
+  <body data-at="home">
     <div class="lamp" aria-hidden="true"></div>
 
     <header class="top" id="bar">
@@ -42,20 +47,20 @@
         <a class="top-logo" href="#top" aria-label="دار سيرة، أول الصفحة">
           <img src="identity/logo-white.svg" alt="دار سيرة" width="52" height="49" />
         </a>
-        <nav aria-label="أقسام الدار">
-          <a href="#stories">الحكايات</a>
-          <a href="#mayla">القصيدة</a>
-          <a href="#how">الطريقة</a>
-          <a href="#studio">الإهداء</a>
-          <a href="#about">الدار</a>
+        <b class="top-title" id="top-title" aria-hidden="true"></b>
+        <nav aria-label="شاشات الدار">
+          <a href="#home" data-tab="home">الدار</a>
+          <a href="#stories" data-tab="stories">الحكايات</a>
+          <a href="#mayla" data-tab="mayla">القصيدة</a>
+          <a href="#studio" data-tab="studio">الإهداء</a>
         </nav>
-        <a class="btn btn-ghost" href="#order">ابدأ إهداءك</a>
+        <a class="btn btn-ghost" href="#order" data-tab="order">ابدأ إهداءك</a>
       </div>
     </header>
 
     <main>
       <!-- ═════════ البطل ═════════ -->
-      <section class="hero" id="top">
+      <section class="hero" id="top" data-view="home">
         <div class="hero-plate" aria-hidden="true"><img src="plates/window.webp" alt="" data-px="0.08" /></div>
         <div class="in hero-in">
           <div class="hero-words">
@@ -89,10 +94,10 @@
       </section>
 
       <!-- ═════════ شريط المواقف ═════════ -->
-      <div class="ticker" aria-hidden="true"><div class="ticker-run" id="ticker"></div></div>
+      <div class="ticker" data-view="home" aria-hidden="true"><div class="ticker-run" id="ticker"></div></div>
 
       <!-- ═════════ الوعد ═════════ -->
-      <section class="promise room" id="promise" aria-labelledby="promise-title">
+      <section class="promise room" id="promise" data-view="home" aria-labelledby="promise-title">
         <div class="mark" data-logo-outline data-px="-0.06" aria-hidden="true"></div>
         <div class="in">
           <p class="kicker" data-r><i class="dot"></i>ما يميّز قصيدة الدار</p>
@@ -118,8 +123,36 @@
         </div>
       </section>
 
+      <!-- ═════════ أبواب الدار ═════════ -->
+      <section class="doors room" id="doors" data-view="home" aria-labelledby="doors-title">
+        <div class="in">
+          <header class="room-head">
+            <p class="kicker" data-r><i class="dot"></i>أربعة أبواب</p>
+            <h2 class="giant" id="doors-title" data-r style="--d: 0.08s">ادخل من أي باب</h2>
+          </header>
+          <div class="door-grid">
+            <a class="door-card" href="#stories" data-r>
+              <img src="plates/lattice.webp" alt="" loading="lazy" decoding="async" />
+              <span><i class="num">٠١</i><b>الحكايات</b><small>تسع حكايات تُسمع، ويُرسَم معها الحبر</small></span>
+            </a>
+            <a class="door-card" href="#mayla" data-r style="--d: 0.08s">
+              <img src="plates/pens.webp" alt="" loading="lazy" decoding="async" />
+              <span><i class="num">٠٢</i><b>القصيدة</b><small>«المَيلة» كاملة، دقيقة ونصف</small></span>
+            </a>
+            <a class="door-card" href="#studio" data-r style="--d: 0.16s">
+              <img src="plates/gift.webp" alt="" loading="lazy" decoding="async" />
+              <span><i class="num">٠٣</i><b>الإهداء</b><small>جرّب كيف تنفتح الهدية بعين من تحب</small></span>
+            </a>
+            <a class="door-card" href="#order" data-r style="--d: 0.24s">
+              <img src="plates/pigments.webp" alt="" loading="lazy" decoding="async" />
+              <span><i class="num">٠٤</i><b>اطلب</b><small>ثلاثة أسئلة، ثم رسالة واتساب</small></span>
+            </a>
+          </div>
+        </div>
+      </section>
+
       <!-- ═════════ الحكايات ═════════ -->
-      <section class="gallery room" id="stories" aria-labelledby="stories-title">
+      <section class="gallery room" id="stories" data-view="stories" aria-labelledby="stories-title">
         <div class="in">
           <header class="room-head">
             <p class="kicker" data-r><i class="dot"></i>ستة مواقف، وتسع حكايات</p>
@@ -132,7 +165,7 @@
       </section>
 
       <!-- ═════════ القصيدة: صفحة من دفتر الدار ═════════ -->
-      <section class="poem paper" id="mayla" aria-labelledby="poem-title">
+      <section class="poem paper" id="mayla" data-view="mayla" aria-labelledby="poem-title">
         <canvas class="thread" data-thread="right" data-turns="head" aria-hidden="true"></canvas>
         <div class="head">
           <div class="in">
@@ -160,7 +193,7 @@
       </section>
 
       <!-- ═════════ الطريقة ═════════ -->
-      <section class="how room" id="how" aria-labelledby="how-title">
+      <section class="how room" id="how" data-view="home" aria-labelledby="how-title">
         <div class="in">
           <header class="room-head">
             <p class="kicker" data-r><i class="dot"></i>أربع خطوات، وأنت معنا في كل واحدة</p>
@@ -220,7 +253,7 @@
       </section>
 
       <!-- ═════════ استوديو الإهداء ═════════ -->
-      <section class="studio room" id="studio" aria-labelledby="studio-title">
+      <section class="studio room" id="studio" data-view="studio" aria-labelledby="studio-title">
         <img class="studio-seal" src="plates/seal.png" alt="" loading="lazy" data-px="-0.08" aria-hidden="true" />
         <div class="in">
           <header class="room-head">
@@ -268,7 +301,7 @@
       </section>
 
       <!-- ═════════ عن الدار ═════════ -->
-      <section class="about room" id="about">
+      <section class="about room" id="about" data-view="home">
         <div class="about-plate" aria-hidden="true"><img src="plates/door.webp" alt="" loading="lazy" decoding="async" data-px="0.07" /></div>
         <div class="in about-in">
           <div>
@@ -297,7 +330,7 @@
       </section>
 
       <!-- ═════════ الأسئلة ═════════ -->
-      <section class="faq paper" id="faq" aria-labelledby="faq-title">
+      <section class="faq paper" id="faq" data-view="home" aria-labelledby="faq-title">
         <canvas class="thread" data-thread="left" data-turns="head" aria-hidden="true"></canvas>
         <div class="head">
           <div class="in">
@@ -346,7 +379,7 @@
       </section>
 
       <!-- ═════════ الطلب ═════════ -->
-      <section class="order room" id="order" aria-labelledby="order-title">
+      <section class="order room" id="order" data-view="order" aria-labelledby="order-title">
         <div class="in">
           <header class="room-head">
             <p class="kicker" data-r><i class="dot"></i>دورك الآن</p>
@@ -402,7 +435,7 @@
       </section>
     </main>
 
-    <footer class="foot">
+    <footer class="foot" data-view="home">
       <div class="foot-banner">
         <img src="plates/banner.webp" alt="سيرةٌ تُسمَع وتُرى… وتبقى إرثًا" loading="lazy" decoding="async" />
       </div>
@@ -422,6 +455,41 @@
         <small>لحن وأداء من دار سيرة، بمشاركة الذكاء الاصطناعي في الإنتاج الصوتي</small>
       </div>
     </footer>
+
+    <!-- المشغّل الصغير: يبقى ظاهرًا ما دامت حكاية تُسمع، في أي شاشة -->
+    <div class="mini" id="mini" hidden>
+      <button type="button" class="mini-stop" id="mini-stop" aria-label="أوقف الحكاية" aria-pressed="true">
+        <i class="play"
+          ><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="5" y="4" width="5" height="16" rx="1.6" />
+            <rect x="14" y="4" width="5" height="16" rx="1.6" /></svg
+        ></i>
+      </button>
+      <a class="mini-body" href="#stories" id="mini-body">
+        <b id="mini-title"></b>
+        <span id="mini-verse"></span>
+      </a>
+      <i class="mini-bar" id="mini-bar" aria-hidden="true"></i>
+    </div>
+
+    <!-- شريط التبويب: التنقل بين شاشات الدار كما في تطبيقات الجوال -->
+    <nav class="tabs" aria-label="التنقل بين الشاشات">
+      <a href="#home" data-tab="home">
+        <svg aria-hidden="true"><use href="identity/icons.svg#s04" /></svg><span>الدار</span>
+      </a>
+      <a href="#stories" data-tab="stories">
+        <svg aria-hidden="true"><use href="identity/icons.svg#s05" /></svg><span>الحكايات</span>
+      </a>
+      <a href="#order" data-tab="order" class="tab-main">
+        <i><svg aria-hidden="true"><use href="identity/icons.svg#s09" /></svg></i><span>اطلب</span>
+      </a>
+      <a href="#mayla" data-tab="mayla">
+        <svg aria-hidden="true"><use href="identity/icons.svg#s07" /></svg><span>القصيدة</span>
+      </a>
+      <a href="#studio" data-tab="studio">
+        <svg aria-hidden="true"><use href="identity/icons.svg#s08" /></svg><span>الإهداء</span>
+      </a>
+    </nav>
 
     <audio id="voice" preload="none" playsinline></audio>
   </body>

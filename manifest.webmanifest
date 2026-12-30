@@ -1,0 +1,41 @@
+{
+  "name": "دار سيرة",
+  "short_name": "دار سيرة",
+  "description": "قصيدة مُنشدة من موقفٍ ما نسيته، بلا موسيقى.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#2F1639",
+  "theme_color": "#2F1639",
+  "icons": [
+    {
+      "src": "identity/app-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "identity/app-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "الحكايات",
+      "url": "./#stories"
+    },
+    {
+      "name": "اسمع المَيلة",
+      "url": "./#mayla"
+    },
+    {
+      "name": "ابدأ إهداءك",
+      "url": "./#order"
+    }
+  ]
+}

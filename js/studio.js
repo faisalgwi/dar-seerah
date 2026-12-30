@@ -307,7 +307,7 @@ function openGift(gift, onWant) {
   shut.addEventListener(
     "click",
     () => {
-      navigator.vibrate?.(18);
+      if (navigator.userActivation?.isActive) navigator.vibrate?.(18);
       shut.classList.add("opening");
       art.open();
       timers.push(setTimeout(sing, still ? 0 : way.sings));

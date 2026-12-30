@@ -4,13 +4,14 @@ import { moments, services, stories } from "./ink/stories.js";
 import { PLAY, el, inkCanvas, still, threads, tintAll, tinted } from "./ink.js";
 import { clock, drop, ownedBy, take, verseAt, verseInk } from "./player.js";
 import { initExperience } from "./experience.js";
+import { go, initShell } from "./shell.js";
 import { openMayla } from "./mayla.js";
 import { initStudio, WAYS } from "./studio.js";
 
 const WHATSAPP = "https://wa.me/966532356547";
 const lerp = (a, b, t) => a + (b - a) * t;
 const $ = (selector, root = document) => root.querySelector(selector);
-const toOrder = () => document.getElementById("order").scrollIntoView({ behavior: still ? "auto" : "smooth" });
+const toOrder = () => go("order");
 const arabic = (n) => n.toLocaleString("ar-EG", { minimumIntegerDigits: 2, useGrouping: false });
 
 tintAll();
@@ -72,6 +73,29 @@ const SIZE = [1.05, 0.95, 1.05, 1.05, 1.05, 1];
 const heard = new Set();
 const cards = [];
 let playing = null; // { face, card }
+
+// المشغّل الصغير: يظهر ما دامت حكاية تُسمع، ويبقى مع الزائر في كل الشاشات
+const mini = {
+  box: $("#mini"),
+  title: $("#mini-title"),
+  verse: $("#mini-verse"),
+  bar: $("#mini-bar"),
+  show(story) {
+    this.title.textContent = story.title;
+    this.verse.textContent = story.line;
+    this.bar.style.setProperty("--at", "0");
+    this.box.hidden = false;
+  },
+  hide() {
+    this.box.hidden = true;
+  },
+};
+$("#mini-stop").addEventListener("click", () => stop());
+$("#mini-body").addEventListener("click", (event) => {
+  if (!playing) return;
+  event.preventDefault();
+  go("stories", { target: playing.card.card });
+});
 
 function leaf(index) {
   const { text, faces } = moments[index];
@@ -138,6 +162,7 @@ function stop(finished = false) {
   card.sheet.classList.remove("playing");
   card.card.classList.remove("is-on");
   card.card.parentElement.classList.remove("has-playing");
+  mini.hide();
   card.verse = -1;
   setSay(card, face, -1);
   card.ink.kick();
@@ -158,6 +183,7 @@ function toggle(face) {
   card.sheet.classList.add("playing");
   card.card.classList.add("is-on");
   card.card.parentElement.classList.add("has-playing");
+  mini.show(stories[face]);
   clock.begin(stories[face]);
   card.ink.kick();
   if (!ticking) requestAnimationFrame(tick);
@@ -177,7 +203,9 @@ function tick(now) {
   if (verse !== card.verse) {
     card.verse = verse;
     setSay(card, face, verse);
+    mini.verse.textContent = verse >= 0 ? story.verses[verse].text : story.line;
   }
+  mini.bar.style.setProperty("--at", Math.min(1, clock.t / story.end).toFixed(3));
   const { inked, shown } = verseInk(story.verses[verse], clock.t, smooth);
   card.say.style.setProperty("--inked", still ? 1 : inked.toFixed(3));
   card.say.style.setProperty("--shown", shown.toFixed(3));
@@ -348,5 +376,6 @@ initStudio({
   },
 });
 
-// ═════════ التجربة: العتبة، والظهور مع التمرير، والمصباح ═════════
+// ═════════ هيكل التطبيق ثم التجربة: الشاشات والتبويب، فالعتبة والظهور مع التمرير ═════════
+initShell();
 initExperience();
