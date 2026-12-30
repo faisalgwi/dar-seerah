@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>دار سيرة | قصيدة مُنشدة من موقفٍ ما نسيته</title>
+    <meta
+      name="description"
+      content="له موقف ما تنساه؟ نكتبه له قصيدةً نبطية أو فصيحة، بلحنها وإنشادها، بلا موسيقى. اسمع حكايات الدار، وجرّب كيف تُفتح الهدية، وابدأ إهداءك عبر واتساب."
+    />
+    <meta name="theme-color" content="#2F1639" />
+    <!-- رابط معاينة: يُمنع من الفهرسة حتى يُربط بنطاق الدار. احذف هذا السطر عند الإطلاق. -->
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href="https://faisalgwi.github.io/dar-seerah/" />
+    <meta property="og:site_name" content="دار سيرة" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ar_SA" />
+    <meta property="og:title" content="دار سيرة | قصيدة مُنشدة من موقفٍ ما نسيته" />
+    <meta
+      property="og:description"
+      content="نأخذ الموقف من كلامك ونصوغه قصيدةً تُنشَد بلا موسيقى، تخصّ صاحبها وحده."
+    />
+    <meta property="og:url" content="https://faisalgwi.github.io/dar-seerah/" />
+    <meta property="og:image" content="https://faisalgwi.github.io/dar-seerah/identity/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="identity/favicon.png" />
+    <link rel="apple-touch-icon" href="identity/icon.png" />
+    <link rel="preload" href="fonts/IBMPlexSansArabic-SemiBold.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/IBMPlexSansArabic-Light-arabic.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="plates/window.webp" as="image" />
+    <script>document.documentElement.classList.add("js")</script>
+    <link rel="stylesheet" href="css/site.css" />
+    <script type="module" src="js/app.js"></script>
+  </head>
+  <body>
+    <div class="lamp" aria-hidden="true"></div>
+
+    <header class="top" id="bar">
+      <div class="in">
+        <a class="top-logo" href="#top" aria-label="دار سيرة، أول الصفحة">
+          <img src="identity/logo-white.svg" alt="دار سيرة" width="52" height="49" />
+        </a>
+        <nav aria-label="أقسام الدار">
+          <a href="#stories">الحكايات</a>
+          <a href="#mayla">القصيدة</a>
+          <a href="#how">الطريقة</a>
+          <a href="#studio">الإهداء</a>
+          <a href="#about">الدار</a>
+        </nav>
+        <a class="btn btn-ghost" href="#order">ابدأ إهداءك</a>
+      </div>
+    </header>
+
+    <main>
+      <!-- ═════════ البطل ═════════ -->
+      <section class="hero" id="top">
+        <div class="hero-plate" aria-hidden="true"><img src="plates/window.webp" alt="" data-px="0.08" /></div>
+        <div class="in hero-in">
+          <div class="hero-words">
+            <p class="kicker" data-r><i class="dot"></i>دار سعودية للإهداءات الإنشادية</p>
+            <h1>
+              <span class="q" data-r style="--d: 0.08s">له موقف ما تنساه؟</span>
+              <span class="a" data-r style="--d: 0.2s"><span data-v>نكتبه له قصيدةً تُنشَد</span></span>
+            </h1>
+            <p class="lead" data-r style="--d: 0.34s">
+              نأخذ الموقف من كلامك ونصوغه قصيدةً نبطية أو فصيحة، بلحنها وإنشادها، بلا موسيقى. قصيدة تخصّ صاحبها
+              وحده.
+            </p>
+            <div class="hero-do" data-r style="--d: 0.46s">
+              <a class="btn btn-paper" href="#order">ابدأ إهداءك</a>
+              <a class="btn btn-ghost" href="#stories">اسمع الحكايات</a>
+            </div>
+          </div>
+
+          <figure class="sheet hero-sheet" data-r="sheet" style="--d: 0.3s; --tilt: -2deg">
+            <canvas id="hero-ink" aria-hidden="true"></canvas>
+            <button type="button" class="sheet-play" data-mayla>
+              <i class="play"
+                ><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /></svg
+              ></i>
+              <span><b>اسمع قصيدة كاملة</b><small>«المَيلة»: دقيقة ونصف، بالصوت والحبر</small></span>
+            </button>
+          </figure>
+        </div>
+        <a class="cue" href="#promise" aria-label="انزل إلى الدار"><i></i></a>
+      </section>
+
+      <!-- ═════════ شريط المواقف ═════════ -->
+      <div class="ticker" aria-hidden="true"><div class="ticker-run" id="ticker"></div></div>
+
+      <!-- ═════════ الوعد ═════════ -->
+      <section class="promise room" id="promise" aria-labelledby="promise-title">
+        <div class="mark" data-logo-outline data-px="-0.06" aria-hidden="true"></div>
+        <div class="in">
+          <p class="kicker" data-r><i class="dot"></i>ما يميّز قصيدة الدار</p>
+          <h2 class="giant" id="promise-title" data-r style="--d: 0.08s">قصيدة<br />لا تصلح لغيره</h2>
+          <p class="lead center" data-r style="--d: 0.18s">نكتب لكل إهداء نصّه من موقفه هو، ونسجّله له وحده.</p>
+          <ul class="vows">
+            <li data-r style="--d: 0.1s">
+              <b class="num">٠١</b>
+              <h3>نبدأ من موقفك</h3>
+              <p>نسألك سؤالًا واحدًا: <q>وش الموقف أو العبارة اللي لو سمعها عرف إن الكلام له؟</q></p>
+            </li>
+            <li data-r style="--d: 0.22s">
+              <b class="num">٠٢</b>
+              <h3>صوتٌ بلا موسيقى</h3>
+              <p>لحنٌ وإنشاد فقط، بلا موسيقى ولا دفوف. فصيحة أو نبطية، كما يليق بمن تهديه.</p>
+            </li>
+            <li data-r style="--d: 0.34s">
+              <b class="num">٠٣</b>
+              <h3>ما يبقى خاصًا يبقى لك</h3>
+              <p>لا ننشر عملًا ولا نذكر اسمًا إلا بإذنين منفصلين منك.</p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ═════════ الحكايات ═════════ -->
+      <section class="gallery room" id="stories" aria-labelledby="stories-title">
+        <div class="in">
+          <header class="room-head">
+            <p class="kicker" data-r><i class="dot"></i>ستة مواقف، وتسع حكايات</p>
+            <h2 class="giant" id="stories-title" data-r style="--d: 0.08s">حكايات صارت قصائد</h2>
+            <p class="lead" data-r style="--d: 0.18s">اختر موقفًا يشبه حكايتك، واسمع مقتطفًا منه والرسم يكبر معه.</p>
+          </header>
+          <ol class="leaves" id="moments"></ol>
+          <p class="credit" data-r>لحن وأداء من دار سيرة، بمشاركة الذكاء الاصطناعي في الإنتاج الصوتي</p>
+        </div>
+      </section>
+
+      <!-- ═════════ القصيدة: صفحة من دفتر الدار ═════════ -->
+      <section class="poem paper" id="mayla" aria-labelledby="poem-title">
+        <canvas class="thread" data-thread="right" data-turns="head" aria-hidden="true"></canvas>
+        <div class="head">
+          <div class="in">
+            <p class="kicker" data-r><i class="dot"></i>من دفتر الدار</p>
+            <h2 class="giant" id="poem-title" data-r style="--d: 0.08s"><span data-v>المَيلة</span></h2>
+            <p class="lead" data-r style="--d: 0.18s">
+              عن الذي جلس في الشمس ليبقى الفَيّ لك، ثم جاء دورك. قصيدة كاملة من أعمال الدار، تُسمَع ويُرسَم معها
+              الحبر.
+            </p>
+          </div>
+        </div>
+        <div class="in poem-in">
+          <ol class="couplets" id="couplets"></ol>
+          <aside class="poem-side" data-r="sheet" style="--tilt: 1.6deg">
+            <img src="plates/inkwell.webp" alt="" loading="lazy" decoding="async" />
+            <button type="button" class="disc" data-mayla>
+              <i class="play"
+                ><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /></svg
+              ></i>
+              <span><b>اسمعها كاملة</b><small>دقيقة ونصف، بملء الشاشة</small></span>
+            </button>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ═════════ الطريقة ═════════ -->
+      <section class="how room" id="how" aria-labelledby="how-title">
+        <div class="in">
+          <header class="room-head">
+            <p class="kicker" data-r><i class="dot"></i>أربع خطوات، وأنت معنا في كل واحدة</p>
+            <h2 class="giant" id="how-title" data-r style="--d: 0.08s">من الموقف إلى الهدية</h2>
+          </header>
+          <ol class="rail">
+            <li data-r style="--d: 0.05s">
+              <b class="num">٠١</b>
+              <svg aria-hidden="true"><use href="identity/icons.svg#s09" /></svg>
+              <h3>تحكي لنا</h3>
+              <p>من هو، ووش الموقف الذي تحب أن نكتبه. برسالة مكتوبة أو صوتية في واتساب.</p>
+            </li>
+            <li data-r style="--d: 0.15s">
+              <b class="num">٠٢</b>
+              <svg aria-hidden="true"><use href="identity/icons.svg#s07" /></svg>
+              <h3>نكتبها له</h3>
+              <p>قصيدة فصيحة أو نبطية من موقفه هو، بكلام يخصّه وحده.</p>
+            </li>
+            <li data-r style="--d: 0.25s">
+              <b class="num">٠٣</b>
+              <svg aria-hidden="true"><use href="identity/icons.svg#s12" /></svg>
+              <h3>نراجعها معك</h3>
+              <p>الأسماء ونطقها والوقائع، قبل الإنشاد.</p>
+            </li>
+            <li data-r style="--d: 0.35s">
+              <b class="num">٠٤</b>
+              <svg aria-hidden="true"><use href="identity/icons.svg#s08" /></svg>
+              <h3>تُنشَد وتُهدى</h3>
+              <p>بلحنها وإنشادها بلا موسيقى، في هدية يفتحها من تحب بالطريقة التي تختارها.</p>
+            </li>
+          </ol>
+
+          <div class="tracks">
+            <article class="track" data-r>
+              <img src="plates/letter.webp" alt="" loading="lazy" decoding="async" data-px="0.05" />
+              <div class="track-in">
+                <p class="kicker"><i class="dot"></i>المسار الأول</p>
+                <h3>سيرة وفاء</h3>
+                <p>إهداء من موقف أو عِشرة أو امتنان، بكلام يخصّ صاحبه وحده.</p>
+                <div class="chips" data-chips="loyal"></div>
+              </div>
+            </article>
+            <article class="track" data-r style="--d: 0.12s">
+              <img src="plates/booties.webp" alt="" loading="lazy" decoding="async" data-px="0.05" />
+              <div class="track-in">
+                <p class="kicker"><i class="dot"></i>المسار الثاني</p>
+                <h3>أول السيرة</h3>
+                <p>بشارة مولود، تستقبله باسمه وبفرحة من ينتظره. يكفينا اسم المولود لنبدأ.</p>
+                <div class="chips" data-chips="first"></div>
+              </div>
+            </article>
+          </div>
+          <p class="aside-note" data-r>
+            <i class="dot"></i>التكلفة والمدة تختلفان بحسب العمل، ونتفق عليهما معك في واتساب قبل أن نبدأ.
+          </p>
+        </div>
+      </section>
+
+      <!-- ═════════ استوديو الإهداء ═════════ -->
+      <section class="studio room" id="studio" aria-labelledby="studio-title">
+        <img class="studio-seal" src="plates/seal.png" alt="" loading="lazy" data-px="-0.08" aria-hidden="true" />
+        <div class="in">
+          <header class="room-head">
+            <p class="kicker" data-r><i class="dot"></i>لحظة الفتح</p>
+            <h2 class="giant" id="studio-title" data-r style="--d: 0.08s">استوديو الإهداء</h2>
+            <p class="lead" data-r style="--d: 0.18s">
+              تخيّل أن أنشودتك جاهزة عندنا. اختر كيف يفتحها الغالي عليك، واكتب له، ثم شفها بعينه.
+            </p>
+          </header>
+          <div class="studio-grid">
+            <figure class="sheet studio-stage" data-r="sheet" style="--tilt: -1.2deg">
+              <div id="stage"></div>
+              <figcaption id="stage-cap"></figcaption>
+            </figure>
+            <form class="studio-form" id="studio-form" onsubmit="return false" data-r style="--d: 0.12s">
+              <div>
+                <p class="legend" id="ways-label">كيف تنفتح؟</p>
+                <div class="ways" role="radiogroup" aria-labelledby="ways-label" id="ways"></div>
+                <p class="way-line" id="way-line"></p>
+              </div>
+              <div class="pair">
+                <label class="field"
+                  ><span>إلى</span><input id="gift-to" maxlength="28" placeholder="اسم الغالي" autocomplete="off"
+                /></label>
+                <label class="field"
+                  ><span>من</span><input id="gift-from" maxlength="28" placeholder="اسمك" autocomplete="off"
+                /></label>
+              </div>
+              <label class="field"
+                ><span>كلمة قصيرة</span
+                ><input id="gift-note" maxlength="64" placeholder="ما أنسى وقفتك" autocomplete="off"
+              /></label>
+              <label class="field"><span>الأنشودة النموذج</span><select id="gift-face"></select></label>
+              <p class="note">كلها اختيارية. ما تكتبه يبقى في هذه الصفحة، لا يُحفظ ولا يُرسل.</p>
+              <div class="studio-do">
+                <button type="button" class="btn btn-paper" id="gift-see">شفها بعين المستلم</button>
+                <button type="button" class="btn btn-ghost" id="gift-want">أبيها بهذي الطريقة</button>
+              </div>
+              <p class="note">
+                هذه معاينة بمقتطف من أعمالنا، وليست رابط تسليم. رابط هديتك الخاص نجهّزه لك بعد التنسيق.
+              </p>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═════════ عن الدار ═════════ -->
+      <section class="about room" id="about">
+        <div class="about-plate" aria-hidden="true"><img src="plates/door.webp" alt="" loading="lazy" decoding="async" data-px="0.07" /></div>
+        <div class="in about-in">
+          <div>
+            <p class="kicker" data-r><i class="dot"></i>ادخل، الباب مفتوح</p>
+            <h2 class="giant" data-r style="--d: 0.08s">عن الدار</h2>
+            <p class="lead" data-r style="--d: 0.18s">
+              دار سيرة دار سعودية للإهداءات الإنشادية. نأخذ منك الموقف الذي ما نسيته، ونكتبه قصيدةً لصاحبه، ثم
+              نلحّنها وننشدها.
+            </p>
+            <p class="lead" data-r style="--d: 0.24s">الإبداع بشري، ونستعين بأدوات الذكاء الاصطناعي بحسب العمل.</p>
+          </div>
+          <div class="trust" data-r style="--d: 0.2s">
+            <h3>ما يبقى خاصًا يبقى لك</h3>
+            <p>لا ننشر عملًا إلا بإذنين منفصلين من صاحبه. تأذن بأحدهما دون الآخر، أو لا تأذن بأيٍّ منهما.</p>
+            <ul class="perms">
+              <li>
+                <svg aria-hidden="true"><use href="identity/icons.svg#s12" /></svg>إذنٌ لنشر العمل
+              </li>
+              <li>
+                <svg aria-hidden="true"><use href="identity/icons.svg#s11" /></svg>إذنٌ لذكر الاسم
+              </li>
+            </ul>
+            <p>وإن لم يصلنا إذن واضح، بقي العمل خاصًا.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═════════ الأسئلة ═════════ -->
+      <section class="faq paper" id="faq" aria-labelledby="faq-title">
+        <canvas class="thread" data-thread="left" data-turns="head" aria-hidden="true"></canvas>
+        <div class="head">
+          <div class="in">
+            <p class="kicker" data-r><i class="dot"></i>قبل أن تبدأ</p>
+            <h2 class="giant" id="faq-title" data-r style="--d: 0.08s">أسئلة تهمّك</h2>
+          </div>
+        </div>
+        <div class="in">
+          <div class="faq-grid">
+            <details>
+              <summary>كيف أبدأ؟</summary>
+              <p>
+                أرسل لنا في واتساب من هو، ووش الموقف الذي تحب أن نكتبه، برسالة مكتوبة أو صوتية. ونكمل معك من
+                هناك.
+              </p>
+            </details>
+            <details>
+              <summary>هل فيها موسيقى أو دفوف؟</summary>
+              <p>لا. إنشاد فقط، بلا موسيقى أو دفوف.</p>
+            </details>
+            <details>
+              <summary>فصيحة أو نبطية؟</summary>
+              <p>أنت تختار ما يليق بحكايتك وبمن تهديه.</p>
+            </details>
+            <details>
+              <summary>وين دور الذكاء الاصطناعي؟</summary>
+              <p>
+                الإبداع بشري، ونستعين بأدوات الذكاء الاصطناعي بحسب العمل. ومقتطفات هذه الصفحة لحن وأداء من
+                الدار بمشاركة الذكاء الاصطناعي في الإنتاج الصوتي.
+              </p>
+            </details>
+            <details>
+              <summary>هل تُنشر قصيدتي أو يُذكر اسمي؟</summary>
+              <p>لا يُنشر شيء إلا بإذنين منفصلين منك: إذن لنشر العمل، وإذن لذكر الاسم.</p>
+            </details>
+            <details>
+              <summary>كم التكلفة والمدة؟</summary>
+              <p>تختلف بحسب عملك، ونتفق عليها معك في واتساب قبل أن نبدأ.</p>
+            </details>
+            <details>
+              <summary>كيف تصله الهدية؟</summary>
+              <p>تختار طريقة فتحها، ونجهّز لك رابطها الخاص بعد التنسيق معك.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═════════ الطلب ═════════ -->
+      <section class="order room" id="order" aria-labelledby="order-title">
+        <div class="in">
+          <header class="room-head">
+            <p class="kicker" data-r><i class="dot"></i>دورك الآن</p>
+            <h2 class="giant" id="order-title" data-r style="--d: 0.08s">ابدأ الحكاية</h2>
+            <p class="lead" data-r style="--d: 0.18s">ثلاثة أسئلة قصيرة، ونجهّز لك رسالة واتساب تراجعها قبل الإرسال.</p>
+          </header>
+          <div class="order-grid">
+            <form class="ask" id="ask" onsubmit="return false" data-r>
+              <label class="field">
+                <span><b class="num">٠١</b>لمن ودّك تهديها؟</span>
+                <input id="ask-who" maxlength="60" placeholder="أبوي، أختي، صديق عمر…" autocomplete="off" />
+              </label>
+              <fieldset>
+                <legend><b class="num">٠٢</b>وش المناسبة؟</legend>
+                <div class="chips" role="radiogroup" id="ask-moment"></div>
+              </fieldset>
+              <label class="field">
+                <span><b class="num">٠٣</b>وش الموقف أو العبارة اللي لو سمعها عرف إن الكلام له؟</span>
+                <textarea
+                  id="ask-story"
+                  maxlength="900"
+                  placeholder="اكتبها مثل ما تحكيها. يكفي سطر واحد، والباقي نسمعه منك."
+                ></textarea>
+              </label>
+              <fieldset>
+                <legend>فصيحة أو نبطية؟ <i>اختياري</i></legend>
+                <div class="chips" role="radiogroup" id="ask-kind"></div>
+              </fieldset>
+            </form>
+
+            <div class="sheet letter" data-r="sheet" style="--d: 0.12s; --tilt: 1.1deg">
+              <canvas id="letter-ink" aria-hidden="true"></canvas>
+              <div class="letter-head">
+                <img src="identity/logo-ink.svg" alt="" width="62" height="58" />
+                <span>
+                  مسودة الطلب
+                  <button type="button" class="draft-redo" id="draft-redo" hidden>أعد كتابتها من إجاباتي</button>
+                </span>
+              </div>
+              <textarea id="draft" aria-label="مسودة الطلب" spellcheck="false"></textarea>
+              <a class="btn btn-ink btn-wide" id="draft-send" target="_blank" rel="noopener noreferrer"
+                >افتح واتساب بالمسودة</a
+              >
+              <p class="note">
+                لا يصلنا شيء حتى ترسله أنت من واتساب. والأسماء التي كتبتها في استوديو الإهداء لا تنتقل إلى هنا.
+              </p>
+              <a class="link" href="https://wa.me/966532356547" target="_blank" rel="noopener noreferrer"
+                >أو راسلنا بدونها</a
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <div class="foot-banner">
+        <img src="plates/banner.webp" alt="سيرةٌ تُسمَع وتُرى… وتبقى إرثًا" loading="lazy" decoding="async" />
+      </div>
+      <div class="in foot-in">
+        <img src="identity/logo-white.svg" alt="دار سيرة" width="86" height="80" />
+        <nav aria-label="روابط الدار">
+          <a href="#stories">الحكايات</a>
+          <a href="#mayla">القصيدة</a>
+          <a href="#how">الطريقة</a>
+          <a href="#studio">الإهداء</a>
+          <a href="#faq">الأسئلة</a>
+        </nav>
+        <p class="wa">
+          واتساب الدار
+          <a class="ltr" href="https://wa.me/966532356547" target="_blank" rel="noopener noreferrer">053 235 6547</a>
+        </p>
+        <small>لحن وأداء من دار سيرة، بمشاركة الذكاء الاصطناعي في الإنتاج الصوتي</small>
+      </div>
+    </footer>
+
+    <audio id="voice" preload="none" playsinline></audio>
+  </body>
+</html>
